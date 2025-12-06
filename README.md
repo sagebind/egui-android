@@ -39,7 +39,7 @@ devenv up -d
 This should open an emulated Android device in a window after a while. Then while it is open, you can run
 
 ```sh
-devenv tasks run demo:build
+devenv tasks run demo:run
 ```
 
 This will automatically deploy the demo app APK to the emulated device, and open the app. The app's log output will be shown in the terminal while the task is running.
