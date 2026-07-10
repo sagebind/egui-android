@@ -13,7 +13,7 @@ jobs:
       - name: Build demo app
         run: mise run demo:build
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: egui-android-demo.apk
           path: target/debug/apk/egui-android-demo.apk
