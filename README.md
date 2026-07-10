@@ -4,7 +4,7 @@ This is an opinionated library and framework for creating [egui] apps for Androi
 
 **This project is considered highly experimental! The demo should run, but not everything you would expect out of a production-ready Android app may be working yet.**
 
-While eframe *can* be used on Android, it does currently have certain limitations and missing features, primarily caused by winit which eframe always uses.
+While eframe _can_ be used on Android, it does currently have certain limitations and missing features, primarily caused by winit which eframe always uses.
 
 This backend instead removes winit as the middleman and instead provides glue from Android to egui directly. This offers improved user experience for at least the following:
 
@@ -20,29 +20,35 @@ The downside is that this crate is specific to egui, and cannot be used with any
 
 Managing Android SDKs in a reproducible way can be annoying, especially when not using Android Studio. This project attempts to avoid all use of Gradle, which means we have to do some things from scratch.
 
-First prerequisite is [devenv](https://devenv.sh) which is a tool that helps manage reproducible developer environments. This tool will install all other required dependencies for you.
+First prerequisite is [mise](https://mise.jdx.dev) which is a tool that helps manage reproducible developer environments. This tool will install all other required dependencies for you.
 
 Once installed, you can build an APK for the provided demo app with:
 
 ```sh
-devenv tasks run demo:build
+mise run demo:build
 ```
 
-Note that the first time you run a devenv command, devenv will need to download and build all dependencies for the development environment. This includes the Android developer SDK, which is quite large and can take a while to install, so be patient.
+Note that the first time you run a mise command, mise will need to download dependencies for the development environment including the Android developer SDK, which is quite large and may take a while to install, so be patient.
 
 You can even run the demo app in an Android emulator once compiled. To do this, first run the Android emulator in the background by running:
 
 ```sh
-devenv up -d
+mise run emulator:start
 ```
 
 This should open an emulated Android device in a window after a while. Then while it is open, you can run
 
 ```sh
-devenv tasks run demo:run
+mise run demo:run
 ```
 
 This will automatically deploy the demo app APK to the emulated device, and open the app. The app's log output will be shown in the terminal while the task is running.
+
+You can stop the emulator with:
+
+```sh
+mise run emulator:stop
+```
 
 ## Project goals and future
 
@@ -55,7 +61,6 @@ Once this crate is working well enough to ship real apps with, I'd like to turn 
 ## License
 
 This project's source code and documentation is licensed under the MIT license. See the [LICENSE](LICENSE) file for details.
-
 
 [eframe]: https://crates.io/crates/eframe
 [egui]: https://crates.io/crates/eframe

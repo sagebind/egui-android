@@ -1,0 +1,3 @@
+[daemons.emulator]
+run = "emulator -avd egui-android-demo -netdelay none -netspeed full -no-snapshot -restart-when-stalled -gpu swiftshader_indirect"
+mise = true

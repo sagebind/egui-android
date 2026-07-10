@@ -1,0 +1,49 @@
+[settings]
+idiomatic_version_file_enable_tools = ["rust"]
+
+[tools]
+cargo-binstall = "latest"
+java = "latest"
+pitchfork = "latest"
+
+[tools.android-sdk]
+version = "19.0"
+dependencies = ["java"]
+
+[tools."cargo:cargo-apk"]
+version = "latest"
+dependencies = ["cargo-binstall"]
+
+[env]
+ANDROID_NDK_VERSION = "27.2.12479018"
+
+[env.ANDROID_NDK_ROOT]
+value = "{{env.ANDROID_HOME}}/ndk/{{env.ANDROID_NDK_VERSION}}"
+tools = true
+
+[env.ANDROID_SDK_ROOT]
+value = "{{env.ANDROID_HOME}}"
+tools = true
+
+[env._.path]
+path = ["{{env.ANDROID_HOME}}/build-tools/35.0.1"]
+tools = true
+
+[tasks]
+sdkmanager-install = "yes | sdkmanager --package_file=sdkman.txt"
+test = "cargo test --features ndk/test"
+
+[tasks."demo:build"]
+run = "cargo apk build -p egui-android-demo"
+depends = ["sdkmanager-install"]
+
+[tasks."demo:run"]
+run = "cargo apk run -p egui-android-demo | tee /dev/tty"
+depends = ["demo:build", "emulator:start"]
+
+[tasks."emulator:start"]
+run = "pitchfork start emulator"
+depends = ["demo:build", "emulator:create"]
+
+[tasks."emulator:stop"]
+run = "pitchfork stop emulator"
